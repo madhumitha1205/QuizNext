@@ -1,0 +1,203 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ quiz.quiz_title }} | QuizNest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f5ff;
+            padding: 25px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timer {
+            background: #4338ca;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .question {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .question h3 {
+            color: #4338ca;
+        }
+
+        .option {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f7f7ff;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        button {
+            background: #4338ca;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+            <h2>{{ quiz.quiz_title }}</h2>
+            <p>Subject: {{ quiz.subject_name }}</p>
+            <p>Duration: {{ quiz.duration }} minutes</p>
+        </div>
+
+        <div class="timer">
+            Time: <span id="timer">--:--</span>
+        </div>
+
+    </div>
+
+    <form id="quizForm"
+          method="POST"
+          action="{{ url_for('submit_quiz', attempt_id=attempt.id) }}">
+
+        {% for question in questions %}
+
+        <div class="question">
+
+            <h3>Question {{ loop.index }}</h3>
+
+            <p>{{ question.question_text }}</p>
+
+            <label class="option">
+                <input type="radio"
+                       name="{{ question.id }}"
+                       value="A">
+                A. {{ question.option_a }}
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       name="{{ question.id }}"
+                       value="B">
+                B. {{ question.option_b }}
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       name="{{ question.id }}"
+                       value="C">
+                C. {{ question.option_c }}
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       name="{{ question.id }}"
+                       value="D">
+                D. {{ question.option_d }}
+            </label>
+
+        </div>
+
+        {% endfor %}
+
+        <button type="submit">Submit Examination</button>
+
+    </form>
+
+</div>
+
+<script>
+    let remaining = {{ remaining }};
+
+    const timerDisplay = document.getElementById("timer");
+    const quizForm = document.getElementById("quizForm");
+
+    function updateTimer() {
+
+        let minutes = Math.floor(remaining / 60);
+        let seconds = remaining % 60;
+
+        timerDisplay.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (remaining <= 0) {
+            alert("Time is over! Your exam will be submitted.");
+            quizForm.submit();
+            return;
+        }
+
+        remaining--;
+    }
+
+    updateTimer();
+
+    const timerInterval = setInterval(function() {
+        updateTimer();
+
+        if (remaining < 0) {
+            clearInterval(timerInterval);
+        }
+    }, 1000);
+
+    quizForm.addEventListener("submit", function() {
+        clearInterval(timerInterval);
+    });
+</script>
+
+</body>
+</html>
+```

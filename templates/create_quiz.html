@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Quiz | QuizNest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f4f5ff;
+            color: #222;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #ddd;
+        }
+
+        h1 {
+            color: #4338ca;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .question-box {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            background: #fafaff;
+        }
+
+        .question-box h3 {
+            color: #4338ca;
+        }
+
+        button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 20px;
+            background: #4338ca;
+            color: white;
+            font-size: 15px;
+        }
+
+        .draft {
+            background: #64748b;
+            margin-right: 10px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #4338ca;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{{ url_for('faculty_dashboard') }}">
+        ← Back to Faculty Dashboard
+    </a>
+
+    <h1>Create New Quiz</h1>
+
+    <p>Add your examination details and questions.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p style="color:red;">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Choose Subject</label>
+
+        <select name="subject_id" required>
+
+            <option value="">Select Subject</option>
+
+            {% for subject in subjects %}
+
+                <option value="{{ subject.id }}">
+                    {{ subject.subject_name }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Quiz Title</label>
+
+        <input
+            type="text"
+            name="quiz_title"
+            placeholder="Enter quiz title"
+            required
+        >
+
+        <label>Exam Duration (Minutes)</label>
+
+        <input
+            type="number"
+            name="duration"
+            min="1"
+            placeholder="Example: 30"
+            required
+        >
+
+        <h2 style="margin-top:30px;">Questions</h2>
+
+        <div id="questions-container">
+
+            <div class="question-box">
+
+                <h3>Question 1</h3>
+
+                <label>Question</label>
+
+                <input
+                    type="text"
+                    name="question[]"
+                    placeholder="Enter your question"
+                    required
+                >
+
+                <label>Option A</label>
+                <input type="text" name="option_a[]" required>
+
+                <label>Option B</label>
+                <input type="text" name="option_b[]" required>
+
+                <label>Option C</label>
+                <input type="text" name="option_c[]" required>
+
+                <label>Option D</label>
+                <input type="text" name="option_d[]" required>
+
+                <label>Correct Answer</label>
+
+                <select name="correct_option[]" required>
+                    <option value="">Select Correct Answer</option>
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <button type="button" onclick="addQuestion()">
+            + Add Another Question
+        </button>
+
+        <br>
+
+        <button type="submit" name="action" value="draft" class="draft">
+            Save as Draft
+        </button>
+
+        <button type="submit" name="action" value="publish">
+            Publish Quiz
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+let questionCount = 1;
+
+function addQuestion() {
+
+    questionCount++;
+
+    const container = document.getElementById("questions-container");
+
+    const questionBox = document.createElement("div");
+
+    questionBox.className = "question-box";
+
+    questionBox.innerHTML = `
+        <h3>Question ${questionCount}</h3>
+
+        <label>Question</label>
+        <input type="text" name="question[]" required
+               placeholder="Enter your question">
+
+        <label>Option A</label>
+        <input type="text" name="option_a[]" required>
+
+        <label>Option B</label>
+        <input type="text" name="option_b[]" required>
+
+        <label>Option C</label>
+        <input type="text" name="option_c[]" required>
+
+        <label>Option D</label>
+        <input type="text" name="option_d[]" required>
+
+        <label>Correct Answer</label>
+
+        <select name="correct_option[]" required>
+            <option value="">Select Correct Answer</option>
+            <option value="A">Option A</option>
+            <option value="B">Option B</option>
+            <option value="C">Option C</option>
+            <option value="D">Option D</option>
+        </select>
+
+        <button type="button"
+                onclick="this.parentElement.remove()">
+            Remove Question
+        </button>
+    `;
+
+    container.appendChild(questionBox);
+}
+
+</script>
+
+</body>
+</html>

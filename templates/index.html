@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizNest | Smart Learning Platform</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Quiz<span>Nest</span></div>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="{{ url_for('login') }}" class="login-btn">Login</a>
+                <a href="{{ url_for('register') }}" class="register-btn">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="tagline">WELCOME TO QUIZNEST</p>
+
+            <h1>
+                Learn Smarter.<br>
+                Practice Better.<br>
+                <span>Achieve More.</span>
+            </h1>
+
+            <p class="description">
+                Improve your knowledge, test your skills,
+                and track your learning journey with QuizNest.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('register') }}" class="primary-btn">
+                    Start Learning
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="card-icon">🧠</div>
+
+            <h2>Test Your Knowledge</h2>
+
+            <p>Challenge yourself and discover your potential.</p>
+
+            <div class="stats">
+                <div>
+                    <h3>Learn</h3>
+                    <p>Every Day</p>
+                </div>
+
+                <div>
+                    <h3>Grow</h3>
+                    <p>Every Quiz</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="features" id="features">
+
+        <h2>Why Choose QuizNest?</h2>
+
+        <p class="section-description">
+            Everything you need for a smarter learning experience.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-box">
+                <div class="feature-icon">📚</div>
+                <h3>Multiple Subjects</h3>
+                <p>Explore different subjects and improve your knowledge.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon">⏱️</div>
+                <h3>Timed Quizzes</h3>
+                <p>Practice answering questions within a time limit.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon">📊</div>
+                <h3>Track Results</h3>
+                <p>Check your quiz scores and monitor your progress.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about" id="about">
+
+        <h2>About QuizNest</h2>
+
+        <p>
+            QuizNest is an online learning and quiz platform
+            designed to make learning simple, interactive,
+            and effective for students.
+        </p>
+
+    </section>
+
+    <footer>
+        <p>© 2026 QuizNest. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

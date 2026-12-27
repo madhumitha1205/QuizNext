@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Results | QuizNest</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .quiz-card,
+        .results-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .quiz-card h2,
+        .results-card h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        .quiz-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            color: #475569;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 650px;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .marks {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            background: #1e3a8a;
+        }
+
+        .download-btn {
+            background: #15803d;
+        }
+
+        .download-btn:hover {
+            background: #166534;
+        }
+
+        .back-btn:hover {
+            background: #172554;
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .quiz-info {
+                gap: 12px;
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h2>QuizNest</h2>
+
+    <span>Faculty Results</span>
+
+</header>
+
+
+<div class="container">
+
+    <div class="quiz-card">
+
+        <h2>{{ quiz.quiz_title }}</h2>
+
+        <div class="quiz-info">
+
+            <p>
+                <strong>Subject:</strong>
+                {{ quiz.subject_name }}
+            </p>
+
+            <p>
+                <strong>Duration:</strong>
+                {{ quiz.duration }} minutes
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ quiz.status|capitalize }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="results-card">
+
+        <h2>Student Examination Results</h2>
+
+        {% if results %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>S.No</th>
+                        <th>Student Name</th>
+                        <th>Register Number</th>
+                        <th>Marks</th>
+                        <th>Submitted Date</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for student in results %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ student.username }}</td>
+
+                        <td>
+                            {{ student.register_number or 'N/A' }}
+                        </td>
+
+                        <td class="marks">
+
+                            {{ student.score }} /
+                            {{ student.total_questions }}
+
+                        </td>
+
+                        <td>
+                            {{ student.submitted_at or 'N/A' }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <a
+                class="btn download-btn"
+                href="{{ url_for('download_quiz_results', quiz_id=quiz.id) }}"
+            >
+                Download Results
+            </a>
+
+
+            <a
+                href="{{ url_for('faculty_dashboard') }}"
+                class="btn back-btn"
+            >
+                Back to Dashboard
+            </a>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="empty">
+
+            <h3>No Student Results Available</h3>
+
+            <p>No students have completed this quiz yet.</p>
+
+            <a
+                href="{{ url_for('faculty_dashboard') }}"
+                class="btn back-btn"
+            >
+                Back to Dashboard
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
