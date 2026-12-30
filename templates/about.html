@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | QuizNest</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="info-page">
+
+    <nav class="navbar">
+        <div class="logo">Quiz<span>Nest</span></div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('features') }}">Features</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="nav-btn">Get Started</a>
+        </div>
+    </nav>
+
+    <main class="info-container">
+        <div class="info-card">
+            <div class="info-icon">📚</div>
+
+            <h1>About QuizNest</h1>
+
+            <p>
+                QuizNest is an online quiz platform designed to make
+                learning and assessment easier for students and faculty.
+            </p>
+
+            <p>
+                Faculty members can create quizzes, add questions,
+                and publish them for students.
+            </p>
+
+            <p>
+                Students can register, attend available quizzes,
+                and view their results.
+            </p>
+
+            <p>
+                QuizNest aims to provide a simple and organized
+                environment for online assessments.
+            </p>
+
+            <a href="{{ url_for('home') }}" class="back-home">
+                Back to Home
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>
