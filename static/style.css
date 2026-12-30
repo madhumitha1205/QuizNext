@@ -16,6 +16,11 @@ body {
 
 /* NAVIGATION */
 
+header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -44,6 +49,11 @@ body {
     text-decoration: none;
     color: #334155;
     font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #4338ca;
 }
 
 .login-btn {
@@ -57,7 +67,11 @@ body {
     border-radius: 8px;
 }
 
-/* HOMEPAGE HERO SECTION */
+.register-btn:hover {
+    background: #3730a3;
+}
+
+/* HOMEPAGE HERO */
 
 .hero {
     min-height: 530px;
@@ -107,6 +121,7 @@ body {
     padding: 15px 24px;
     border-radius: 8px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .primary-btn {
@@ -114,9 +129,17 @@ body {
     color: white;
 }
 
+.primary-btn:hover {
+    background: #3730a3;
+}
+
 .secondary-btn {
     border: 1px solid #4338ca;
     color: #4338ca;
+}
+
+.secondary-btn:hover {
+    background: #eef2ff;
 }
 
 /* HERO CARD */
@@ -161,63 +184,85 @@ body {
     margin-top: 5px;
 }
 
-/* FEATURES SECTION */
+/* =================================
+   SEPARATE INFORMATION PAGES
+================================= */
 
-.features {
-    padding: 70px 8%;
+.info-page {
+    min-height: 75vh;
+    padding: 80px 10%;
     text-align: center;
-    background: white;
 }
 
-.features h2,
-.about h2 {
-    font-size: 32px;
-    margin-bottom: 15px;
+.info-page h1 {
+    font-size: 38px;
+    color: #4338ca;
+    margin-bottom: 20px;
 }
 
-.section-description {
+.info-page > p {
+    max-width: 750px;
+    margin: 0 auto 35px;
     color: #64748b;
-    margin-bottom: 40px;
+    font-size: 17px;
+    line-height: 1.8;
 }
 
-.feature-container {
+.info-container {
     display: flex;
     justify-content: center;
-    gap: 25px;
     flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
 }
 
-.feature-box {
-    background: #f7f8ff;
+.info-card {
+    background: white;
+    width: 280px;
     padding: 30px;
     border-radius: 15px;
-    width: 280px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
 }
 
-.feature-icon {
-    font-size: 40px;
-    margin-bottom: 15px;
-}
-
-.feature-box h3 {
+.info-card h3 {
+    color: #4338ca;
     margin-bottom: 12px;
 }
 
-.feature-box p {
+.info-card p {
     color: #64748b;
     line-height: 1.6;
 }
 
-/* ABOUT SECTION */
-
-.about {
-    text-align: center;
-    padding: 70px 15%;
+.info-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
 }
 
-.about p {
-    color: #64748b;
-    line-height: 1.8;
+.back-home {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 25px;
+    background: #4338ca;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* CONTACT PAGE */
+
+.contact-details {
+    background: white;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.contact-details p {
+    margin: 15px 0;
+    color: #475569;
 }
 
 /* FOOTER */
@@ -341,6 +386,7 @@ footer {
     .navbar {
         flex-direction: column;
         gap: 20px;
+        padding: 20px;
     }
 
     .nav-links {
@@ -352,6 +398,7 @@ footer {
     .hero {
         flex-direction: column;
         text-align: center;
+        padding: 50px 7%;
     }
 
     .hero h1 {
@@ -370,5 +417,13 @@ footer {
 
     .auth-box {
         padding: 30px 20px;
+    }
+
+    .info-page {
+        padding: 50px 7%;
+    }
+
+    .info-page h1 {
+        font-size: 30px;
     }
 }
