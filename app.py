@@ -185,6 +185,22 @@ def home():
     return render_template("index.html")
 
 
+# PUBLIC INFORMATION PAGES
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+@app.route("/features")
+def features():
+    return render_template("features.html")
+
+
+@app.route("/contact")
+def contact():
+    return render_template("contact.html")
+
+
 # STUDENT REGISTRATION
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -311,6 +327,7 @@ def admin_dashboard():
 
     if search:
         search_term = f"%{search}%"
+
         student_list = conn.execute("""
             SELECT id, username, register_number, email
             FROM users
@@ -322,6 +339,7 @@ def admin_dashboard():
             )
             ORDER BY id DESC
         """, (search_term, search_term, search_term)).fetchall()
+
     else:
         student_list = conn.execute("""
             SELECT id, username, register_number, email
@@ -329,7 +347,9 @@ def admin_dashboard():
             WHERE role = 'student'
             ORDER BY id DESC
         """).fetchall()
-        quiz_list = conn.execute("""
+
+    # Load quizzes whether or not the admin is searching.
+    quiz_list = conn.execute("""
         SELECT
             q.id,
             q.quiz_title,
@@ -345,6 +365,7 @@ def admin_dashboard():
     """).fetchall()
 
     quiz_count = len(quiz_list)
+
     conn.close()
 
     return render_template(
@@ -605,6 +626,8 @@ def create_quiz():
     conn.close()
 
     return render_template("create_quiz.html", subjects=subjects)
+
+
 # FACULTY VIEW STUDENT RESULTS
 @app.route("/faculty/quiz/<int:quiz_id>/results")
 def faculty_quiz_results(quiz_id):
@@ -851,6 +874,8 @@ def attend_quiz(quiz_id):
         attempt=attempt,
         remaining=remaining
     )
+
+
 # INTERNAL QUIZ SUBMISSION
 def submit_quiz_internal(attempt_id):
 
